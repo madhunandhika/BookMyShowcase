@@ -1,0 +1,8 @@
+{
+  "name": "BookMyShowcase",
+  "description": "BookMyShowcase – Online Event Ticket Booking System for live music concerts, movies, comedy shows, sports events, and theatre performances.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

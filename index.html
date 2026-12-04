@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BookMyShowcase — Online Event Ticket Booking System</title>
+    <meta
+      name="description"
+      content="Discover and book tickets across 20 event categories including concerts, movies, comedy, sports, theatre, hackathons, tech fests, and exhibitions."
+    />
+    <meta property="og:title" content="BookMyShowcase — Online Event Ticket Booking System" />
+    <meta
+      property="og:description"
+      content="Discover and book tickets across 20 event categories including concerts, movies, comedy, sports, theatre, hackathons, tech fests, and exhibitions."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">
+          BookMy<span class="brand-accent">Showcase</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link is-active">Home</a>
+          <a href="#events" class="nav-link">Events</a>
+          <a href="booking.html" class="nav-link">Book Tickets</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <a href="login.html" class="nav-link" id="navAuthLink">Login</a>
+        </nav>
+
+        <div class="header-action">
+          <div class="theme-switch-group" role="group" aria-label="Color mode">
+            <button
+              type="button"
+              class="theme-mode-btn"
+              data-mode-switch="light"
+              aria-label="Switch to Light Mode"
+              aria-pressed="false"
+              title="Light Mode"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <line x1="12" y1="2" x2="12" y2="4" />
+                <line x1="12" y1="20" x2="12" y2="22" />
+                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+                <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+                <line x1="2" y1="12" x2="4" y2="12" />
+                <line x1="20" y1="12" x2="22" y2="12" />
+                <line x1="6.34" y1="17.66" x2="4.93" y2="19.07" />
+                <line x1="19.07" y1="4.93" x2="17.66" y2="6.34" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="theme-mode-btn"
+              data-mode-switch="dark"
+              aria-label="Switch to Dark Mode"
+              aria-pressed="true"
+              title="Dark Mode"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+          </div>
+          <button
+            type="button"
+            class="theme-settings-btn"
+            data-open-theme-settings
+            aria-label="Open theme customization settings"
+            title="Theme Settings (50 Color Themes)"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span class="theme-settings-label">Settings</span>
+          </button>
+          <a href="register.html" class="btn btn-primary btn-sm header-desktop-cta" id="headerPrimaryCta">
+            Register
+          </a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuToggle"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer">
+        <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+          <a href="index.html" class="mobile-nav-link is-active">Home</a>
+          <a href="#events" class="mobile-nav-link">Events</a>
+          <a href="booking.html" class="mobile-nav-link">Book Tickets</a>
+          <a href="#contact" class="mobile-nav-link">Contact</a>
+          <a href="login.html" class="mobile-nav-link" id="mobileAuthLink">Login</a>
+          <div class="mobile-theme-row">
+            <span class="mobile-nav-link" style="padding-left: 8px">Appearance (50 Themes)</span>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-theme-settings>
+              Theme Settings
+            </button>
+          </div>
+          <a href="register.html" class="btn btn-primary btn-block" id="mobilePrimaryCta" style="margin-top: 8px">
+            Register
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="hero-kicker" id="memberGreeting">Online Event Ticket Booking System</p>
+              <h1 class="hero-title">Discover Events. Book Your Experience!</h1>
+              <p class="hero-subtitle">
+                Reserve verified seats across 20 live categories—from concerts, cinema, comedy, sports, and theatre to hackathons, workshops, tech fests, robotics, and cultural showcases.
+              </p>
+              <div class="hero-actions">
+                <a href="register.html" class="btn btn-primary" id="heroPrimaryBtn">Create Free Account</a>
+                <a href="login.html" class="btn btn-secondary" id="heroSecondaryBtn">Sign In to Unlock</a>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <div class="media-fallback" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <circle cx="8.5" cy="10.5" r="1.5" />
+                  <path d="m21 15-5-5L5 19" />
+                </svg>
+                <span>Live Arena Showcase</span>
+              </div>
+              <img
+                src="images/hero-showcase.jpg"
+                alt="Grand indoor arena illuminated by deep blue and purple spotlights during a live showcase"
+                referrerpolicy="no-referrer"
+              />
+              <div class="hero-media-scrim" aria-hidden="true"></div>
+              <div class="hero-media-caption">
+                <span>20 curated live, cultural &amp; tech categories</span>
+                <span class="tabular-nums" data-auth-only hidden>From ₹150 / pass</span>
+                <span data-guest-only>Sign in for pricing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="highlights-strip" aria-label="Platform Highlights">
+            <div class="highlight-item">
+              <span class="highlight-value tabular-nums">20 Categories</span>
+              <span class="highlight-label">Entertainment, hackathons, arts, sports &amp; conferences</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-value tabular-nums" data-auth-only hidden>₹150 – ₹750</span>
+              <span class="highlight-value" data-guest-only>Members Only</span>
+              <span class="highlight-label">Sign in to view ticket rates and live pricing</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-value">Instant ID</span>
+              <span class="highlight-label">Unique booking reference generated on submit</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-value">Verified Access</span>
+              <span class="highlight-label">Registered members unlock full booking controls</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="events">
+        <div class="container">
+          <!-- Guest Access Gate: Shown to unauthenticated visitors -->
+          <div class="member-gate-card" data-guest-only>
+            <div class="member-gate-copy">
+              <p class="section-kicker">Members-Only Catalog</p>
+              <h2 class="section-title">Sign In to Unlock All 20 Event Categories &amp; Ticket Pricing</h2>
+              <p class="section-lead">
+                New visitors must create an account and sign in before viewing complete event listings, hackathon details, ticket/payment amounts, and booking forms.
+              </p>
+              <div class="member-gate-categories" aria-label="Available Event Categories">
+                <span>Music Concert</span>
+                <span aria-hidden="true">·</span>
+                <span>Movie</span>
+                <span aria-hidden="true">·</span>
+                <span>Comedy Show</span>
+                <span aria-hidden="true">·</span>
+                <span>Sports Event</span>
+                <span aria-hidden="true">·</span>
+                <span>Theatre Show</span>
+                <span aria-hidden="true">·</span>
+                <span>Hackathon</span>
+                <span aria-hidden="true">·</span>
+                <span>Tech Fest</span>
+                <span aria-hidden="true">·</span>
+                <span>13 More Categories</span>
+              </div>
+            </div>
+            <div class="member-gate-actions">
+              <a href="login.html" class="btn btn-primary">Sign In</a>
+              <a href="register.html" class="btn btn-secondary">Register New Account</a>
+            </div>
+          </div>
+
+          <!-- Authenticated Unified Events Catalog (All 20 Categories including Hackathon) -->
+          <div data-auth-only hidden>
+            <div class="section-header">
+              <div class="section-heading-group">
+                <p class="section-kicker">All Event Categories</p>
+                <h2 class="section-title">Explore 20 Live, Cultural &amp; Technology Experiences</h2>
+                <p class="section-lead">
+                  Search by keyword, filter across all 20 categories including Hackathons, or sort by ticket price before booking.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Search, Category Selector, Sort & Quick Filter Bar -->
+            <div class="catalog-toolbar" aria-label="Event search and filter controls">
+              <div class="toolbar-controls-row">
+                <div class="toolbar-search-group">
+                  <label for="eventSearchInput" class="sr-only">Search events</label>
+                  <input
+                    type="search"
+                    id="eventSearchInput"
+                    class="form-control"
+                    placeholder="Search events, hackathon themes, or venues…"
+                  />
+                </div>
+
+                <div class="toolbar-select-group">
+                  <label for="categoryFilterSelect" class="sr-only">Filter by category</label>
+                  <select id="categoryFilterSelect" class="form-control">
+                    <option value="all">All 20 Categories</option>
+                    <option value="Music Concert">Music Concert</option>
+                    <option value="Movie">Movie</option>
+                    <option value="Comedy Show">Comedy Show</option>
+                    <option value="Sports Event">Sports Event</option>
+                    <option value="Theatre Show">Theatre Show</option>
+                    <option value="Cultural Festival">Cultural Festival</option>
+                    <option value="Technical Symposium">Technical Symposium</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Dance Competition">Dance Competition</option>
+                    <option value="Photography Exhibition">Photography Exhibition</option>
+                    <option value="Art Exhibition">Art Exhibition</option>
+                    <option value="Gaming Competition">Gaming Competition</option>
+                    <option value="Hackathon">Hackathon</option>
+                    <option value="Startup Innovation Event">Startup Innovation Event</option>
+                    <option value="Coding Competition">Coding Competition</option>
+                    <option value="Tech Fest">Tech Fest</option>
+                    <option value="Business Conference">Business Conference</option>
+                    <option value="Robotics Competition">Robotics Competition</option>
+                    <option value="Science Exhibition">Science Exhibition</option>
+                    <option value="Design Competition">Design Competition</option>
+                  </select>
+                </div>
+
+                <div class="toolbar-select-group">
+                  <label for="eventSortSelect" class="sr-only">Sort events</label>
+                  <select id="eventSortSelect" class="form-control">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="name-asc">Name: A to Z</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="toolbar-bottom-row">
+                <div class="filter-bar" role="group" aria-label="Quick category filters">
+                  <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All Events</button>
+                  <button type="button" class="filter-tab" data-filter="Music Concert" aria-pressed="false">Music Concert</button>
+                  <button type="button" class="filter-tab" data-filter="Movie" aria-pressed="false">Movie</button>
+                  <button type="button" class="filter-tab" data-filter="Comedy Show" aria-pressed="false">Comedy Show</button>
+                  <button type="button" class="filter-tab" data-filter="Sports Event" aria-pressed="false">Sports Event</button>
+                  <button type="button" class="filter-tab" data-filter="Theatre Show" aria-pressed="false">Theatre Show</button>
+                  <button type="button" class="filter-tab" data-filter="Hackathon" aria-pressed="false">Hackathon</button>
+                  <button type="button" class="filter-tab" data-filter="Cultural Festival" aria-pressed="false">Cultural Festival</button>
+                  <button type="button" class="filter-tab" data-filter="Tech Fest" aria-pressed="false">Tech Fest</button>
+                  <button type="button" class="filter-tab" data-filter="Workshop" aria-pressed="false">Workshop</button>
+                </div>
+                <p class="catalog-count tabular-nums" id="catalogResultCount">Showing 21 events across 20 categories</p>
+              </div>
+            </div>
+
+            <div class="events-grid" id="eventsGrid">
+              <!-- 1. Music Concert -->
+              <article class="event-card" data-category="Music Concert" data-price="500" data-name="Music Concert">
+                <div class="event-media">
+                  <div class="media-fallback" aria-hidden="true"><span>Music Concert</span></div>
+                  <img src="images/music-concert.jpg" alt="Live band performing under purple and indigo concert stage lights" referrerpolicy="no-referrer" />
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-violet">Music Concert</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Main Arena</span>
+                    <span aria-hidden="true">·</span>
+                    <span>2h 30m</span>
+                  </div>
+                  <h3 class="event-title">Music Concert</h3>
+                  <p class="event-description">Experience high-energy live performances, stadium acoustics, and headline touring artists under dramatic stage lighting.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹500</span>
+                    </div>
+                    <a href="booking.html?event=Music%20Concert" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2. Movie -->
+              <article class="event-card" data-category="Movie" data-price="200" data-name="Movie">
+                <div class="event-media">
+                  <div class="media-fallback" aria-hidden="true"><span>Movie</span></div>
+                  <img src="images/movie.jpg" alt="Modern luxury cinema screening hall with tiered seats and projection beam" referrerpolicy="no-referrer" />
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-cobalt">Movie</span>
+                    <span aria-hidden="true">·</span>
+                    <span>IMAX Auditorium</span>
+                    <span aria-hidden="true">·</span>
+                    <span>2h 15m</span>
+                  </div>
+                  <h3 class="event-title">Movie</h3>
+                  <p class="event-description">Reserve plush auditorium seating for opening-night premieres, crisp 4K laser projection, and immersive surround sound.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹200</span>
+                    </div>
+                    <a href="booking.html?event=Movie" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 3. Comedy Show -->
+              <article class="event-card" data-category="Comedy Show" data-price="300" data-name="Comedy Show">
+                <div class="event-media">
+                  <div class="media-fallback" aria-hidden="true"><span>Comedy Show</span></div>
+                  <img src="images/comedy-show.jpg" alt="Stand-up comedy club stage with microphone under violet spotlight" referrerpolicy="no-referrer" />
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-amber">Comedy Show</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Midnight Club</span>
+                    <span aria-hidden="true">·</span>
+                    <span>90 mins</span>
+                  </div>
+                  <h3 class="event-title">Comedy Show</h3>
+                  <p class="event-description">Spend an evening at intimate stand-up clubs featuring sharp observational sets, touring headliners, and live crowd work.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹300</span>
+                    </div>
+                    <a href="booking.html?event=Comedy%20Show" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 4. Sports Event -->
+              <article class="event-card" data-category="Sports Event" data-price="400" data-name="Sports Event">
+                <div class="event-media">
+                  <div class="media-fallback" aria-hidden="true"><span>Sports Event</span></div>
+                  <img src="images/sports-event.jpg" alt="Floodlit championship sports stadium packed with spectators at twilight" referrerpolicy="no-referrer" />
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-emerald">Sports Event</span>
+                    <span aria-hidden="true">·</span>
+                    <span>National Stadium</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Matchday</span>
+                  </div>
+                  <h3 class="event-title">Sports Event</h3>
+                  <p class="event-description">Catch championship rivalries from prime stadium tiers with unobstructed floodlit pitch views and electric matchday energy.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹400</span>
+                    </div>
+                    <a href="booking.html?event=Sports%20Event" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 5. Theatre Show -->
+              <article class="event-card" data-category="Theatre Show" data-price="350" data-name="Theatre Show">
+                <div class="event-media">
+                  <div class="media-fallback" aria-hidden="true"><span>Theatre Show</span></div>
+                  <img src="images/theatre-show.jpg" alt="Historic proscenium theatre stage illuminated by purple theatrical lighting" referrerpolicy="no-referrer" />
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-rose">Theatre Show</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Royal Playhouse</span>
+                    <span aria-hidden="true">·</span>
+                    <span>2h 10m</span>
+                  </div>
+                  <h3 class="event-title">Theatre Show</h3>
+                  <p class="event-description">Step into grand proscenium halls for acclaimed stage plays, contemporary drama, and evocative live orchestral scores.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹350</span>
+                    </div>
+                    <a href="booking.html?event=Theatre%20Show" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 6. Hackathon (Card 1: Team & Individual Flagship) -->
+              <article class="event-card event-card-hackathon" data-category="Hackathon" data-price="250" data-name="ApexCode AI & FinTech Hackathon">
+                <div class="event-media">
+                  <div class="media-fallback" aria-hidden="true"><span>Hackathon</span></div>
+                  <img src="images/hackathon.jpg" alt="Developers coding together on laptops in a purple-lit auditorium during a live hackathon" referrerpolicy="no-referrer" />
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-cobalt">Hackathon</span>
+                    <span aria-hidden="true">·</span>
+                    <span>24-Hour Build</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Code &amp; Demo</span>
+                  </div>
+                  <h3 class="event-title">ApexCode AI &amp; FinTech Hackathon</h3>
+                  <p class="event-description">Build real-time payment workflows, intelligent developer tools, and working prototypes alongside industry mentors.</p>
+
+                  <dl class="hackathon-specs">
+                    <div class="spec-row">
+                      <dt>Theme</dt>
+                      <dd>Applied AI &amp; Digital Payments</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt>Reg. Deadline</dt>
+                      <dd class="tabular-nums">12 Jan 2027</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt>Event Date</dt>
+                      <dd class="tabular-nums">18 Jan 2027</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt>Venue</dt>
+                      <dd>Bengaluru Tech Convention Center</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt>Participation</dt>
+                      <dd>Individual or Team</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt>Max Team Size</dt>
+                      <dd class="tabular-nums">4 Members</dd>
+                    </div>
+                  </dl>
+
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket / Entry Fee</span>
+                      <span class="event-price tabular-nums">₹250</span>
+                    </div>
+                    <a href="booking.html?event=Hackathon&title=ApexCode%20AI%20%26%20FinTech%20Hackathon&maxTeam=4" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 7. Hackathon (Card 2: Cloud & Open Source Sprint) -->
+              <article class="event-card event-card-hackathon" data-category="Hackathon" data-price="250" data-name="CloudPulse Systems Hackathon">
+                <div class="event-media">
+                  <div class="media-fallback" aria-hidden="true"><span>Hackathon</span></div>
+                  <img src="images/hackathon.jpg" alt="Software engineers collaborating on code around laptops in a modern tech hall" referrerpolicy="no-referrer" />
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-violet">Hackathon</span>
+                    <span aria-hidden="true">·</span>
+                    <span>36-Hour Sprint</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Live Judging</span>
+                  </div>
+                  <h3 class="event-title">CloudPulse Systems Hackathon</h3>
+                  <p class="event-description">Architect resilient cloud-native APIs, edge telemetry dashboards, and automated security monitors from scratch.</p>
+
+                  <dl class="hackathon-specs">
+                    <div class="spec-row">
+                      <dt>Theme</dt>
+                      <dd>Cloud Infrastructure &amp; DevTools</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt>Reg. Deadline</dt>
+                      <dd class="tabular-nums">25 Jan 2027</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt>Event Date</dt>
+                      <dd class="tabular-nums">02 Feb 2027</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt>Venue</dt>
+                      <dd>Mumbai Innovation Hall</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt>Participation</dt>
+                      <dd>Team Participation</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt>Max Team Size</dt>
+                      <dd class="tabular-nums">3 Members</dd>
+                    </div>
+                  </dl>
+
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket / Entry Fee</span>
+                      <span class="event-price tabular-nums">₹250</span>
+                    </div>
+                    <a href="booking.html?event=Hackathon&title=CloudPulse%20Systems%20Hackathon&maxTeam=3" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 8. Cultural Festival -->
+              <article class="event-card" data-category="Cultural Festival" data-price="250" data-name="Cultural Festival">
+                <div class="event-media">
+                  <div class="media-fallback" aria-hidden="true"><span>Cultural Festival</span></div>
+                  <img src="images/cultural-festival.jpg" alt="Outdoor cultural festival stage lit with warm lanterns and violet floodlights" referrerpolicy="no-referrer" />
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-amber">Cultural Festival</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Heritage Grounds</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Full Day</span>
+                  </div>
+                  <h3 class="event-title">Cultural Festival</h3>
+                  <p class="event-description">Celebrate folk music ensembles, regional culinary pavilions, traditional performances, and evening lantern parades.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹250</span>
+                    </div>
+                    <a href="booking.html?event=Cultural%20Festival" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 9. Technical Symposium -->
+              <article class="event-card" data-category="Technical Symposium" data-price="300" data-name="Technical Symposium">
+                <div class="event-media">
+                  <div class="media-fallback" aria-hidden="true"><span>Technical Symposium</span></div>
+                  <img src="images/tech-symposium.jpg" alt="Modern technical symposium stage with blue and purple geometric panels" referrerpolicy="no-referrer" />
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-cobalt">Technical Symposium</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Grand Lecture Hall</span>
+                    <span aria-hidden="true">·</span>
+                    <span>1 Day</span>
+                  </div>
+                  <h3 class="event-title">Technical Symposium</h3>
+                  <p class="event-description">Join engineering keynotes, research paper presentations, and deep-dive architecture panels led by domain specialists.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹300</span>
+                    </div>
+                    <a href="booking.html?event=Technical%20Symposium" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 10. Art Exhibition -->
+              <article class="event-card" data-category="Art Exhibition" data-price="150" data-name="Art Exhibition">
+                <div class="event-media">
+                  <div class="media-fallback" aria-hidden="true"><span>Art Exhibition</span></div>
+                  <img src="images/art-gallery.jpg" alt="Contemporary art exhibition gallery with spotlighted framed artworks" referrerpolicy="no-referrer" />
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-rose">Art Exhibition</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Modern Art Wing</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Timed Entry</span>
+                  </div>
+                  <h3 class="event-title">Art Exhibition</h3>
+                  <p class="event-description">Walk curated contemporary painting, mixed-media sculpture, and spatial light installations across quiet gallery halls.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹150</span>
+                    </div>
+                    <a href="booking.html?event=Art%20Exhibition" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 11. Gaming Competition -->
+              <article class="event-card" data-category="Gaming Competition" data-price="300" data-name="Gaming Competition">
+                <div class="event-media">
+                  <div class="media-fallback" aria-hidden="true"><span>Gaming Competition</span></div>
+                  <img src="images/gaming-esports.jpg" alt="Esports gaming competition stage with rows of glowing gaming rigs and arena lights" referrerpolicy="no-referrer" />
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-violet">Gaming Competition</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Esports Arena</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Finals</span>
+                  </div>
+                  <h3 class="event-title">Gaming Competition</h3>
+                  <p class="event-description">Watch live bracket playoffs or enter competitive LAN tournaments featuring high-refresh stage setups and shoutcasters.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹300</span>
+                    </div>
+                    <a href="booking.html?event=Gaming%20Competition" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 12. Business Conference -->
+              <article class="event-card" data-category="Business Conference" data-price="750" data-name="Business Conference">
+                <div class="event-media">
+                  <div class="media-fallback" aria-hidden="true"><span>Business Conference</span></div>
+                  <img src="images/business-conference.jpg" alt="Executive business conference hall with glass atrium and blue-purple stage" referrerpolicy="no-referrer" />
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-emerald">Business Conference</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Summit Center</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Executive Pass</span>
+                  </div>
+                  <h3 class="event-title">Business Conference</h3>
+                  <p class="event-description">Connect with founders, product executives, and market strategists across keynote fireside chats and roundtables.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹750</span>
+                    </div>
+                    <a href="booking.html?event=Business%20Conference" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 13. Workshop (Custom Vector Artwork) -->
+              <article class="event-card" data-category="Workshop" data-price="450" data-name="Workshop">
+                <div class="event-media event-artwork artwork-cobalt">
+                  <svg viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                    <rect x="44" y="48" width="312" height="204" rx="14" stroke="rgba(167,139,250,0.45)" stroke-width="2" fill="rgba(16,23,46,0.65)" />
+                    <line x1="44" y1="88" x2="356" y2="88" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" />
+                    <circle cx="70" cy="68" r="5" fill="#a78bfa" />
+                    <circle cx="88" cy="68" r="5" fill="#60a5fa" />
+                    <circle cx="106" cy="68" r="5" fill="#34d399" />
+                    <rect x="74" y="114" width="122" height="106" rx="10" fill="rgba(124,58,237,0.2)" stroke="#a78bfa" stroke-width="1.5" />
+                    <path d="M104 166 L124 148 L142 162 L166 138" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                    <rect x="218" y="116" width="108" height="14" rx="4" fill="rgba(96,165,250,0.4)" />
+                    <rect x="218" y="144" width="84" height="10" rx="4" fill="rgba(203,213,225,0.25)" />
+                    <rect x="218" y="166" width="96" height="10" rx="4" fill="rgba(203,213,225,0.2)" />
+                    <rect x="218" y="194" width="76" height="24" rx="6" fill="#7c3aed" />
+                  </svg>
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-cobalt">Workshop</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Studio Lab B</span>
+                    <span aria-hidden="true">·</span>
+                    <span>4 Hours</span>
+                  </div>
+                  <h3 class="event-title">Workshop</h3>
+                  <p class="event-description">Hands-on instructor-led lab sessions covering full-stack prototyping, UI craft, and practical deployment workflows.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹450</span>
+                    </div>
+                    <a href="booking.html?event=Workshop" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 14. Dance Competition -->
+              <article class="event-card" data-category="Dance Competition" data-price="250" data-name="Dance Competition">
+                <div class="event-media event-artwork artwork-rose">
+                  <svg viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                    <circle cx="200" cy="150" r="96" stroke="rgba(244,114,182,0.4)" stroke-width="2" stroke-dasharray="6 6" />
+                    <circle cx="200" cy="150" r="62" fill="rgba(244,114,182,0.12)" stroke="#f472b6" stroke-width="2" />
+                    <path d="M120 230 Q200 70 280 230" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" />
+                    <path d="M90 190 Q200 110 310 190" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="200" cy="96" r="10" fill="#f472b6" />
+                  </svg>
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-rose">Dance Competition</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Spotlight Stage</span>
+                    <span aria-hidden="true">·</span>
+                    <span>3 Hours</span>
+                  </div>
+                  <h3 class="event-title">Dance Competition</h3>
+                  <p class="event-description">High-tempo crew battles, contemporary solos, and choreographed showcases judged on rhythm, staging, and originality.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹250</span>
+                    </div>
+                    <a href="booking.html?event=Dance%20Competition" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 15. Photography Exhibition -->
+              <article class="event-card" data-category="Photography Exhibition" data-price="150" data-name="Photography Exhibition">
+                <div class="event-media event-artwork artwork-amber">
+                  <svg viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                    <rect x="78" y="72" width="244" height="164" rx="18" fill="rgba(16,23,46,0.75)" stroke="rgba(251,191,36,0.45)" stroke-width="2" />
+                    <rect x="166" y="54" width="68" height="18" rx="6" fill="rgba(251,191,36,0.3)" />
+                    <circle cx="200" cy="154" r="52" stroke="#fbbf24" stroke-width="3" fill="rgba(124,58,237,0.18)" />
+                    <circle cx="200" cy="154" r="28" stroke="#a78bfa" stroke-width="2" />
+                    <circle cx="286" cy="102" r="7" fill="#fbbf24" />
+                  </svg>
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-amber">Photography Exhibition</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Lens Pavilion</span>
+                    <span aria-hidden="true">·</span>
+                    <span>All Day</span>
+                  </div>
+                  <h3 class="event-title">Photography Exhibition</h3>
+                  <p class="event-description">Explore documentary photojournalism, large-format street portraits, and monochrome landscape collections.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹150</span>
+                    </div>
+                    <a href="booking.html?event=Photography%20Exhibition" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 16. Startup Innovation Event -->
+              <article class="event-card" data-category="Startup Innovation Event" data-price="600" data-name="Startup Innovation Event">
+                <div class="event-media event-artwork artwork-emerald">
+                  <svg viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                    <path d="M80 220 L150 165 L205 186 L295 92" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                    <polygon points="295,92 268,96 289,119" fill="#34d399" />
+                    <rect x="86" y="72" width="110" height="58" rx="10" fill="rgba(16,23,46,0.75)" stroke="rgba(167,139,250,0.4)" stroke-width="1.5" />
+                    <line x1="104" y1="95" x2="176" y2="95" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" />
+                    <line x1="104" y1="112" x2="152" y2="112" stroke="rgba(203,213,225,0.4)" stroke-width="3" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-emerald">Startup Innovation Event</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Venture Hub</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Demo Day</span>
+                  </div>
+                  <h3 class="event-title">Startup Innovation Event</h3>
+                  <p class="event-description">Live seed-stage founder pitches, product launch demos, and direct networking with angel operators and builders.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹600</span>
+                    </div>
+                    <a href="booking.html?event=Startup%20Innovation%20Event" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 17. Coding Competition -->
+              <article class="event-card" data-category="Coding Competition" data-price="200" data-name="Coding Competition">
+                <div class="event-media event-artwork artwork-violet">
+                  <svg viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                    <rect x="64" y="60" width="272" height="180" rx="14" fill="rgba(16,23,46,0.8)" stroke="rgba(167,139,250,0.5)" stroke-width="2" />
+                    <path d="M138 122 L106 150 L138 178" stroke="#a78bfa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M262 122 L294 150 L262 178" stroke="#60a5fa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="214" y1="110" x2="186" y2="190" stroke="#34d399" stroke-width="5" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-violet">Coding Competition</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Arena Lab 1</span>
+                    <span aria-hidden="true">·</span>
+                    <span>3 Hours</span>
+                  </div>
+                  <h3 class="event-title">Coding Competition</h3>
+                  <p class="event-description">Timed algorithmic problem-solving rounds testing data structures, graph optimization, and clean systems code.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹200</span>
+                    </div>
+                    <a href="booking.html?event=Coding%20Competition" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 18. Tech Fest -->
+              <article class="event-card" data-category="Tech Fest" data-price="350" data-name="Tech Fest">
+                <div class="event-media event-artwork artwork-cobalt">
+                  <svg viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                    <polygon points="200,52 290,104 290,196 200,248 110,196 110,104" stroke="#60a5fa" stroke-width="2.5" fill="rgba(96,165,250,0.12)" />
+                    <polygon points="200,88 256,120 256,180 200,212 144,180 144,120" stroke="#a78bfa" stroke-width="2" fill="rgba(124,58,237,0.22)" />
+                    <circle cx="200" cy="150" r="18" fill="#a78bfa" />
+                  </svg>
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-cobalt">Tech Fest</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Campus Quad</span>
+                    <span aria-hidden="true">·</span>
+                    <span>2-Day Pass</span>
+                  </div>
+                  <h3 class="event-title">Tech Fest</h3>
+                  <p class="event-description">Two days of hardware showcases, drone zones, developer booths, lightning talks, and live engineering demos.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹350</span>
+                    </div>
+                    <a href="booking.html?event=Tech%20Fest" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 19. Robotics Competition -->
+              <article class="event-card" data-category="Robotics Competition" data-price="400" data-name="Robotics Competition">
+                <div class="event-media event-artwork artwork-emerald">
+                  <svg viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                    <rect x="136" y="92" width="128" height="96" rx="16" fill="rgba(16,23,46,0.8)" stroke="#34d399" stroke-width="2.5" />
+                    <line x1="200" y1="62" x2="200" y2="92" stroke="#a78bfa" stroke-width="3" />
+                    <circle cx="200" cy="56" r="8" fill="#a78bfa" />
+                    <circle cx="174" cy="134" r="12" fill="#60a5fa" />
+                    <circle cx="226" cy="134" r="12" fill="#60a5fa" />
+                    <rect x="166" y="162" width="68" height="10" rx="5" fill="#34d399" />
+                    <path d="M104 228 L156 188 M296 228 L244 188" stroke="rgba(167,139,250,0.5)" stroke-width="4" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-emerald">Robotics Competition</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Mechatronics Ring</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Tournament</span>
+                  </div>
+                  <h3 class="event-title">Robotics Competition</h3>
+                  <p class="event-description">Autonomous rover navigation, line-follower speed trials, and custom-built bot challenges inside the engineering arena.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹400</span>
+                    </div>
+                    <a href="booking.html?event=Robotics%20Competition" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 20. Science Exhibition -->
+              <article class="event-card" data-category="Science Exhibition" data-price="180" data-name="Science Exhibition">
+                <div class="event-media event-artwork artwork-cobalt">
+                  <svg viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                    <ellipse cx="200" cy="150" rx="108" ry="40" transform="rotate(30 200 150)" stroke="#60a5fa" stroke-width="2.5" />
+                    <ellipse cx="200" cy="150" rx="108" ry="40" transform="rotate(-30 200 150)" stroke="#a78bfa" stroke-width="2.5" />
+                    <ellipse cx="200" cy="150" rx="108" ry="40" transform="rotate(90 200 150)" stroke="#34d399" stroke-width="2" />
+                    <circle cx="200" cy="150" r="14" fill="#a78bfa" />
+                  </svg>
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-cobalt">Science Exhibition</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Discovery Dome</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Interactive</span>
+                  </div>
+                  <h3 class="event-title">Science Exhibition</h3>
+                  <p class="event-description">Interactive physics rigs, clean-energy prototypes, astronomy domes, and live STEM experiment demonstrations.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹180</span>
+                    </div>
+                    <a href="booking.html?event=Science%20Exhibition" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 21. Design Competition -->
+              <article class="event-card" data-category="Design Competition" data-price="250" data-name="Design Competition">
+                <div class="event-media event-artwork artwork-rose">
+                  <svg viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                    <rect x="82" y="76" width="136" height="136" rx="16" stroke="#a78bfa" stroke-width="2.5" fill="rgba(124,58,237,0.16)" />
+                    <circle cx="250" cy="164" r="66" stroke="#f472b6" stroke-width="2.5" fill="rgba(244,114,182,0.16)" />
+                    <polygon points="186,88 262,214 110,214" stroke="#60a5fa" stroke-width="2.5" fill="rgba(96,165,250,0.12)" />
+                  </svg>
+                </div>
+                <div class="event-body">
+                  <div class="event-meta">
+                    <span class="event-meta-category accent-rose">Design Competition</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Design Loft</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Designathon</span>
+                  </div>
+                  <h3 class="event-title">Design Competition</h3>
+                  <p class="event-description">Rapid product design sprints focusing on typography, accessible interfaces, brand systems, and live critique.</p>
+                  <div class="event-footer">
+                    <div class="event-price-group">
+                      <span class="event-price-label">Ticket Price</span>
+                      <span class="event-price tabular-nums">₹250</span>
+                    </div>
+                    <a href="booking.html?event=Design%20Competition" class="btn btn-primary btn-sm">Book Now</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="empty-catalog-state" id="catalogEmptyState" hidden>
+              <p class="summary-title">No matching events found</p>
+              <p class="section-lead">Try clearing your search query or switching back to all 20 event categories.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetCatalogFiltersBtn">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-band">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <p class="section-kicker">Simple Checkout Flow</p>
+              <h2 class="section-title">From Selection to Confirmed Pass in Three Steps</h2>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-block">
+              <h3 class="step-title">01. Register &amp; Sign In</h3>
+              <p class="step-text">
+                Create a verified BookMyShowcase account and log in to unlock all 20 event categories, hackathon details, and ticket pricing.
+              </p>
+            </div>
+            <div class="step-block">
+              <h3 class="step-title">02. Calculate &amp; Verify Details</h3>
+              <p class="step-text">
+                Choose your event category, event date, and ticket count, and preview the exact calculated total before submitting.
+              </p>
+            </div>
+            <div class="step-block">
+              <h3 class="step-title">03. Receive Instant Booking ID</h3>
+              <p class="step-text">
+                Your reservation is saved locally and opens immediately on the confirmation pass with a unique generated Booking ID.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-details">
+              <div class="section-heading-group">
+                <p class="section-kicker">Box Office Support</p>
+                <h2 class="section-title">Questions About Group Bookings or Venues?</h2>
+                <p class="section-lead">
+                  Reach out to our box office desk for venue accessibility details, group seating assistance, or schedule updates.
+                </p>
+              </div>
+
+              <div class="contact-list">
+                <div class="contact-row">
+                  <span class="contact-label">Email Support</span>
+                  <span class="contact-value">bookings@bookmyshowcase.in</span>
+                </div>
+                <div class="contact-row">
+                  <span class="contact-label">Box Office Helpline</span>
+                  <span class="contact-value tabular-nums">+91 98204 51200</span>
+                </div>
+                <div class="contact-row">
+                  <span class="contact-label">Operating Hours</span>
+                  <span class="contact-value">Monday – Sunday, 9:00 AM – 10:00 PM IST</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <form id="contactForm" class="form-stack" novalidate>
+                <div class="form-alert form-alert-success" id="contactSuccess" role="status">
+                  <span>Thank you! Your message has been received by the BookMyShowcase support desk.</span>
+                </div>
+                <div class="form-alert form-alert-error" id="contactError" role="alert">
+                  <span>Please complete all contact fields with a valid email address.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactName" class="form-label">Your Name <span class="required-mark">*</span></label>
+                  <input
+                    type="text"
+                    id="contactName"
+                    name="contactName"
+                    class="form-control"
+                    placeholder="Enter your full name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="contactEmail" class="form-label">Email Address <span class="required-mark">*</span></label>
+                  <input
+                    type="email"
+                    id="contactEmail"
+                    name="contactEmail"
+                    class="form-control"
+                    placeholder="you@example.com"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="contactMessage" class="form-label">Message <span class="required-mark">*</span></label>
+                  <textarea
+                    id="contactMessage"
+                    name="contactMessage"
+                    class="form-control"
+                    placeholder="How can our box office team help you?"
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <a href="index.html" class="brand-wordmark">
+            BookMy<span class="brand-accent">Showcase</span>
+          </a>
+          <p class="footer-copy">© 2026 BookMyShowcase. Online Event Ticket Booking System.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="#events" class="footer-link">Events</a>
+          <a href="booking.html" class="footer-link">Book Tickets</a>
+          <a href="#contact" class="footer-link">Contact</a>
+          <button type="button" class="footer-link footer-theme-btn" data-open-theme-settings>
+            Theme Settings
+          </button>
+          <a href="BookMyShowcase.zip" download="BookMyShowcase.zip" class="footer-link footer-zip-link">
+            Download Project ZIP
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

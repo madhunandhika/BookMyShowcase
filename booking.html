@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Tickets — BookMyShowcase</title>
+    <meta
+      name="description"
+      content="Select your event category, enter attendee details, and preview your dynamic ticket total before confirming your booking."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/booking.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">
+          BookMy<span class="brand-accent">Showcase</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="index.html#events" class="nav-link">Events</a>
+          <a href="booking.html" class="nav-link is-active">Book Tickets</a>
+          <a href="index.html#contact" class="nav-link">Contact</a>
+          <a href="login.html" class="nav-link" id="navAuthLink">Login</a>
+        </nav>
+
+        <div class="header-action">
+          <div class="theme-switch-group" role="group" aria-label="Color mode">
+            <button
+              type="button"
+              class="theme-mode-btn"
+              data-mode-switch="light"
+              aria-label="Switch to Light Mode"
+              aria-pressed="false"
+              title="Light Mode"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <line x1="12" y1="2" x2="12" y2="4" />
+                <line x1="12" y1="20" x2="12" y2="22" />
+                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+                <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+                <line x1="2" y1="12" x2="4" y2="12" />
+                <line x1="20" y1="12" x2="22" y2="12" />
+                <line x1="6.34" y1="17.66" x2="4.93" y2="19.07" />
+                <line x1="19.07" y1="4.93" x2="17.66" y2="6.34" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="theme-mode-btn"
+              data-mode-switch="dark"
+              aria-label="Switch to Dark Mode"
+              aria-pressed="true"
+              title="Dark Mode"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+          </div>
+          <button
+            type="button"
+            class="theme-settings-btn"
+            data-open-theme-settings
+            aria-label="Open theme customization settings"
+            title="Theme Settings (50 Color Themes)"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span class="theme-settings-label">Settings</span>
+          </button>
+          <a href="index.html#events" class="btn btn-secondary btn-sm header-desktop-cta" id="headerPrimaryCta">
+            Browse Events
+          </a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuToggle"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer">
+        <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+          <a href="index.html" class="mobile-nav-link">Home</a>
+          <a href="index.html#events" class="mobile-nav-link">Events</a>
+          <a href="booking.html" class="mobile-nav-link is-active">Book Tickets</a>
+          <a href="index.html#contact" class="mobile-nav-link">Contact</a>
+          <a href="login.html" class="mobile-nav-link" id="mobileAuthLink">Login</a>
+          <div class="mobile-theme-row">
+            <span class="mobile-nav-link" style="padding-left: 8px">Appearance (50 Themes)</span>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-theme-settings>
+              Theme Settings
+            </button>
+          </div>
+          <a href="register.html" class="btn btn-primary btn-block" id="mobilePrimaryCta" style="margin-top: 8px">
+            Register
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="container">
+        <div class="page-header">
+          <p class="section-kicker">Ticket Reservation</p>
+          <h1 class="page-title">Book Your Event Tickets</h1>
+          <p class="page-subtitle">
+            Complete the booking details below. Ticket price and total booking cost update automatically as you select an event and ticket quantity.
+          </p>
+        </div>
+
+        <div class="booking-layout">
+          <section class="form-panel" aria-label="Ticket Booking Form">
+            <form id="bookingForm" class="form-stack" novalidate>
+              <div class="form-alert form-alert-error" id="formSummaryError" role="alert">
+                <span>Please correct the highlighted fields below before submitting your booking.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="customerName" class="form-label">
+                  Customer Name <span class="required-mark">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="customerName"
+                  name="customerName"
+                  class="form-control"
+                  placeholder="e.g., Aarav Sharma"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field-error" id="customerNameError" role="alert"></span>
+              </div>
+
+              <div class="form-row-two">
+                <div class="form-group">
+                  <label for="customerEmail" class="form-label">
+                    Email Address <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="customerEmail"
+                    name="customerEmail"
+                    class="form-control"
+                    placeholder="e.g., aarav@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="field-error" id="customerEmailError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="customerPhone" class="form-label">
+                    Phone Number <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="customerPhone"
+                    name="customerPhone"
+                    class="form-control tabular-nums"
+                    placeholder="e.g., 9876543210"
+                    autocomplete="tel"
+                    required
+                  />
+                  <span class="field-error" id="customerPhoneError" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="eventType" class="form-label">
+                  Event Type <span class="required-mark">*</span>
+                </label>
+                <select id="eventType" name="eventType" class="form-control" required>
+                  <option value="">-- Select an Event --</option>
+                  <option value="Music Concert">Music Concert — ₹500</option>
+                  <option value="Movie">Movie — ₹200</option>
+                  <option value="Comedy Show">Comedy Show — ₹300</option>
+                  <option value="Sports Event">Sports Event — ₹400</option>
+                  <option value="Theatre Show">Theatre Show — ₹350</option>
+                  <option value="Cultural Festival">Cultural Festival — ₹250</option>
+                  <option value="Technical Symposium">Technical Symposium — ₹300</option>
+                  <option value="Workshop">Workshop — ₹450</option>
+                  <option value="Dance Competition">Dance Competition — ₹250</option>
+                  <option value="Photography Exhibition">Photography Exhibition — ₹150</option>
+                  <option value="Art Exhibition">Art Exhibition — ₹150</option>
+                  <option value="Gaming Competition">Gaming Competition — ₹300</option>
+                  <option value="Hackathon">Hackathon — ₹250</option>
+                  <option value="Startup Innovation Event">Startup Innovation Event — ₹600</option>
+                  <option value="Coding Competition">Coding Competition — ₹200</option>
+                  <option value="Tech Fest">Tech Fest — ₹350</option>
+                  <option value="Business Conference">Business Conference — ₹750</option>
+                  <option value="Robotics Competition">Robotics Competition — ₹400</option>
+                  <option value="Science Exhibition">Science Exhibition — ₹180</option>
+                  <option value="Design Competition">Design Competition — ₹250</option>
+                </select>
+                <span class="field-error" id="eventTypeError" role="alert"></span>
+              </div>
+
+              <div class="hackathon-booking-fields" id="hackathonBookingFields" hidden>
+                <div class="form-row-two">
+                  <div class="form-group">
+                    <label for="participationType" class="form-label">
+                      Hackathon Participation
+                    </label>
+                    <select id="participationType" name="participationType" class="form-control">
+                      <option value="Individual">Individual</option>
+                      <option value="Team">Team (Up to 4 Members)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="teamNameInput" class="form-label">
+                      Team Name (if Team)
+                    </label>
+                    <input
+                      type="text"
+                      id="teamNameInput"
+                      name="teamNameInput"
+                      class="form-control"
+                      placeholder="e.g., ByteBuilders"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row-two">
+                <div class="form-group">
+                  <label for="ticketCount" class="form-label">
+                    Number of Tickets <span class="required-mark">*</span>
+                  </label>
+                  <div class="quantity-stepper" id="ticketStepperWrap">
+                    <button
+                      type="button"
+                      class="stepper-btn"
+                      id="decreaseTicketsBtn"
+                      aria-label="Decrease number of tickets"
+                    >
+                      −
+                    </button>
+                    <input
+                      type="number"
+                      id="ticketCount"
+                      name="ticketCount"
+                      class="stepper-input tabular-nums"
+                      value="1"
+                      min="1"
+                      step="1"
+                      required
+                    />
+                    <button
+                      type="button"
+                      class="stepper-btn"
+                      id="increaseTicketsBtn"
+                      aria-label="Increase number of tickets"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <span class="field-error" id="ticketCountError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="eventDate" class="form-label">
+                    Event Date <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    id="eventDate"
+                    name="eventDate"
+                    class="form-control tabular-nums"
+                    required
+                  />
+                  <span class="field-error" id="eventDateError" role="alert"></span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="submitBookingBtn">
+                Confirm &amp; Book Tickets
+              </button>
+            </form>
+          </section>
+
+          <aside class="summary-panel" aria-label="Dynamic Ticket Cost Summary">
+            <div class="summary-media">
+              <div class="media-fallback" aria-hidden="true">
+                <span>Event Preview</span>
+              </div>
+              <img
+                id="summaryEventImage"
+                src="images/hero-showcase.jpg"
+                alt="Selected event showcase preview"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+
+            <div>
+              <p class="section-kicker">Live Price Calculation</p>
+              <h2 class="summary-title" id="summaryEventTitle">Select an Event Category</h2>
+            </div>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span class="summary-row-label">Selected Event</span>
+                <span class="summary-row-value" id="displayEventName">Not selected</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">Event Date</span>
+                <span class="summary-row-value tabular-nums" id="displayEventDate">Not selected</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">Ticket Price</span>
+                <span class="summary-row-value tabular-nums" id="displayTicketPrice">₹0</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">Number of Tickets</span>
+                <span class="summary-row-value tabular-nums" id="displayTicketCount">1</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="summary-total-row">
+                <span class="summary-total-label">Total Amount</span>
+                <span class="summary-total-value tabular-nums" id="displayTotalAmount">₹0</span>
+              </div>
+              <p class="summary-formula tabular-nums" id="displayPriceFormula">
+                Ticket Price × Number of Tickets
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <a href="index.html" class="brand-wordmark">
+            BookMy<span class="brand-accent">Showcase</span>
+          </a>
+          <p class="footer-copy">© 2026 BookMyShowcase. Online Event Ticket Booking System.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="index.html#events" class="footer-link">Events</a>
+          <a href="booking.html" class="footer-link">Book Tickets</a>
+          <a href="index.html#contact" class="footer-link">Contact</a>
+          <button type="button" class="footer-link footer-theme-btn" data-open-theme-settings>
+            Theme Settings
+          </button>
+          <a href="BookMyShowcase.zip" download="BookMyShowcase.zip" class="footer-link footer-zip-link">
+            Download Project ZIP
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
